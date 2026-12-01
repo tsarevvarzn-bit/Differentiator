@@ -11,6 +11,6 @@
 #include "Differentiator.h"
 #include "Simplifier.h"
 #include "Calculator.h"
-#include "TexPrinting.h"
+
 
 #endif

@@ -3,9 +3,8 @@
 #define IS_LEFT(x) ((root_p->left_p->full_value.node_type == CONST_NODE) && (isZero(root_p->left_p->full_value.value.const_value - x)))
 #define IS_RIGHT(x) ((root_p->right_p->full_value.node_type == CONST_NODE) && (isZero(root_p->right_p->full_value.value.const_value - x)))
 
-//TODO common simplify
 
-node_t* simplifyTree(const node_t* const root_p){
+node_t* copyAndSimplifyTree(const node_t* const root_p){
 
     assert(root_p);
 
@@ -14,14 +13,21 @@ node_t* simplifyTree(const node_t* const root_p){
     if(tree_copy_p == NULL){
 
         printf(RED_COLOR "ERROR: can't copy tree to make simple copy of this tree\n" DEFAULT_COLOR);
+        printInLog("<h1>ERROR: can't copy tree to make simple copy of this tree</h1>");
         return NULL;
     }
+
+    printInLog("<h1>Start simplify tree, tree in input:</h1>");
+    visualizeTree(tree_copy_p);
 
     do{
 
         simplifyConstSubtrees(tree_copy_p);
 
     }while(deleteNeutralNodes(tree_copy_p));
+
+    printInLog("<h1>End simplify of tree, tree on output:</h1>");
+    visualizeTree(tree_copy_p);
 
     return tree_copy_p;
 }

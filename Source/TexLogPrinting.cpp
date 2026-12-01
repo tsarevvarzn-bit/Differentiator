@@ -1,16 +1,70 @@
-#include "..\Headers\TexPrinting.h"
+#include "..\Headers\TexLogPrinting.h"
 
+void printPreambleOfTex(FILE* const out_file_p){
+
+    assert(out_file_p);
+
+    fprintf(out_file_p,
+
+    "\\documentclass{article}\n"
+    "\\usepackage[T2A]{fontenc}\n"
+    "\\usepackage[landscape, margin = 1cm]{geometry}"
+    "\\begin{document}\n"
+    "\\pagestyle{empty}\n"
+    );
+}
+
+void printStrInTex(FILE* const out_file_p, const char* const str){
+
+    assert(out_file_p);
+
+    fprintf(out_file_p,
+
+    "\\Large \\textbf{%s}\\\n\n"
+
+    , str);
+}
+
+void printEndOfTexCloseAndCompile(FILE* const out_file_p){
+
+    assert(out_file_p);
+
+    fprintf(out_file_p,
+
+    "\\end{document}"
+
+    );
+
+    fclose(out_file_p);
+
+    char str_for_system_call[MAX_LEN_OF_STR_FOR_SYSTEM_CALL] = "";
+
+    sprintf(str_for_system_call, "pdflatex .\\Dump\\Tex\\TexFile.tex --aux-directory=.\\Dump\\Tex --output-directory=.\\Dump");
+
+    int result = system(str_for_system_call);
+
+    if(result == SYSTEM_CORRECT_RETURN){
+
+        printf(GREEN_COLOR "Correct pdf compilation! Look for a pdf file named TexFile.pdf in directory \"Dump\"\n" DEFAULT_COLOR);
+
+    }else{
+
+        printf(RED_COLOR "ERROR! Incorrect return of\n"     \
+                         "int result = system(%s);\n"       \
+                         "result: %d" DEFAULT_COLOR, str_for_system_call, result);
+    }
+}
 
 void printTreeInTexFormat(FILE* const out_file_p, const node_t* const root_p){
 
     assert(out_file_p);
     assert(root_p);
 
-    fprintf(out_file_p, "\n$$");
+    fprintf(out_file_p, "\n\\small\n\\[\n");
 
     printSubtreeInTexFormat(out_file_p, root_p);
 
-    fprintf(out_file_p, "$$\n");
+    fprintf(out_file_p, "\n\\]\n\n\n");
 }
 
 void printSubtreeInTexFormat(FILE* const out_file_p, const node_t* const root_p){
@@ -125,4 +179,18 @@ void getParenthesis(const char* * const l_l_par_p,
         *r_l_par_p = " ";
         *r_r_par_p = " ";
     }
+}
+
+FILE* printInLog(const char* const str){
+
+    static FILE* log_p = NULL;
+
+    if(log_p == NULL){
+
+        log_p = fopen(LOG_FILE_NAME, "w");
+    }
+
+    fprintf(log_p, "%s", str);
+
+    return log_p;
 }

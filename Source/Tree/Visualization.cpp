@@ -1,6 +1,6 @@
 #include "..\..\Headers\Tree\Visualization.h"
 
-void visualizeTree(const node_t* const root_p, FILE* const log_file_p, const char* const comment_str){
+void visualizeTree(const node_t* const root_p){
 
     assert(root_p);
 
@@ -52,7 +52,14 @@ void visualizeTree(const node_t* const root_p, FILE* const log_file_p, const cha
 
         printf(GREEN_COLOR "Correct visualization! Look for a visualization file named " YELLOW_COLOR "\"%s\"\n" DEFAULT_COLOR, name_of_svg_file);
 
-        fprintf(log_file_p, "# %s\n![](.\\Log\\%d.svg)\n", comment_str, num_of_vis);
+        char buffer[STR_FOR_LOG_SIZE] = "";
+
+        sprintf(buffer,
+            "<h1> Visualization number %d</h1>\n"
+            "<img src=\".\\Log\\%d.svg\">\n"
+        , num_of_vis, num_of_vis);
+
+        printInLog(buffer);
 
     }else{
 

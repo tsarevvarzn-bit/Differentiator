@@ -8,8 +8,11 @@
 
 #include "Colors.h"
 
-const char* const LOG_MD_FILE_NAME = ".\\Dump\\LogFile.md";
-const char* const TEX_FILE_NAME    = ".\\Dump\\TexFile.tex";
+const int MAX_LEN_OF_STR_FOR_SYSTEM_CALL = 250;
+const int SYSTEM_CORRECT_RETURN          =   0;
+
+
+const char* const TEX_FILE_NAME    = ".\\Dump\\Tex\\TexFile.tex";
 
 enum return_codes{
 

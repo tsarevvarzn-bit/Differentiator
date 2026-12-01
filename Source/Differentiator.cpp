@@ -17,6 +17,20 @@
 #define _COS(x) createOpNode(COS, x, NULL)
 #define _LN(x) createOpNode(LN, x, NULL)
 
+node_t* copyAndDifferentiateTree(const node_t* const func_root_p){
+
+    assert(func_root_p);
+
+    printInLog("<h1>Start differentiation of tree, tree in input:</h1>");
+    visualizeTree(func_root_p);
+
+    node_t* diff_tree = differentiateSubtree(func_root_p);
+
+    printInLog("<h1>End differentiation of tree, tree in output:</h1>");
+    visualizeTree(diff_tree);
+
+    return diff_tree;
+}
 
 node_t* differentiateSubtree(const node_t* const func_root_p){
 

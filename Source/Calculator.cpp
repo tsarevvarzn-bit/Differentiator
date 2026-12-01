@@ -37,7 +37,26 @@ node_t* copyAndInsertValues(const node_t* const root_p, calc_context_t calc_cont
 
     node_t* tree_copy_root_p = createCopy(root_p);
 
+    if(tree_copy_root_p == NULL){
+
+        printf(RED_COLOR "ERROR: can't copy tree to make simple copy of this tree\n" DEFAULT_COLOR);
+        printInLog("<h1>ERROR: can't copy tree to make simple copy of this tree</h1>\n");
+        return NULL;
+    }
+
+    char buffer[STR_FOR_LOG_SIZE] = "";
+
+    sprintf(buffer,
+        "<h1>Start incert values in tree: x = %lg, y = %lg, tree in input:</h1>\n"
+    , calc_context.x_value, calc_context.y_value);
+
+    printInLog(buffer);
+    visualizeTree(root_p);
+
     insertValues(tree_copy_root_p, calc_context);
+
+    printInLog("<h1>End incert values in tree, tree on output:</h1>");
+    visualizeTree(root_p);
 
     return tree_copy_root_p;
 }

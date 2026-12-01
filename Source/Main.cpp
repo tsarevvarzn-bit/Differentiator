@@ -1,63 +1,61 @@
 #include "..\Headers\Main.h"
 
-int main(){
+int main(const int argc, const char* const * argv){
 
-    //DONE calculator
-    //TODO tex + log
-    //TODO инф читалка
+    //TODO log
     //TODO readme
-
-    //TODO
 
     node_t* root_p = NULL;
 
-    const char* name_of_file_with_tree = ".\\TxtTrees\\Tree3.txt";
+    if(argc == 1){
 
-    createTreeFromFile(&root_p, name_of_file_with_tree);
+        printf(RED_COLOR "ERROR: incorrect CMD argument, please print the name of file with tree\n" DEFAULT_COLOR);
+        return errno;
 
-    FILE* log_md_file_p = fopen(LOG_MD_FILE_NAME, "w");
-    FILE* tex_file_p    = fopen(TEX_FILE_NAME, "w");
+    }else{
 
-    visualizeTree(root_p, log_md_file_p, "Прочитаем красотульку из файла Tree3.txt");
+        createTreeFromFile(&root_p, argv[1]);
+    }
 
-    node_t* simpl_default = simplifyTree(root_p);
+    FILE* tex_file_p = fopen(TEX_FILE_NAME, "w");
 
-    visualizeTree(simpl_default, log_md_file_p, "Упростим ее");
+    node_t* simpl_default = copyAndSimplifyTree(root_p);
 
-    node_t* root_diff_p = differentiateSubtree(simpl_default);
+    node_t* root_diff_p = copyAndDifferentiateTree(simpl_default);
 
-    visualizeTree(root_diff_p, log_md_file_p, "Возьмем производную, это вам должны были объяснить в школе");
-
-    node_t* root_diff_simpl_p = simplifyTree(root_diff_p);
-
-    visualizeTree(root_diff_simpl_p, log_md_file_p, "Несколько простых преобразований, не буду утруждать себя объяснением");
+    node_t* root_diff_simpl_p = copyAndSimplifyTree(root_diff_p);
 
     calc_context_t calc_context = {.x_value = NAN, .y_value = 1};
 
     node_t* tree_with_context = copyAndInsertValues(root_diff_simpl_p, calc_context);
 
-    visualizeTree(tree_with_context, log_md_file_p, "Подставляем числа обязательно, иначе на егэ снимут баллы");
-
-    node_t* answer = simplifyTree(tree_with_context);
-
-    visualizeTree(answer, log_md_file_p, "Вычисления останутся вам в качестве дз, нужно же вам что-то сделать самостоятельно, вот такой ответ должен получиться");
+    node_t* answer = copyAndSimplifyTree(tree_with_context);
 
 
-    fprintf(tex_file_p, "# Прочитаем красотульку из файла Tree3.txt");
+
+    printPreambleOfTex(tex_file_p);
+
+    printStrInTex(tex_file_p, "Прочитаем красотульку из файла Tree3.txt");
     printTreeInTexFormat(tex_file_p, root_p);
 
-    fprintf(tex_file_p, "# Упростим ее");
+    printStrInTex(tex_file_p, "Упростим ее");
     printTreeInTexFormat(tex_file_p, simpl_default);
 
-    fprintf(tex_file_p, "# Возьмем производную, это вам должны были объяснить в школе");
+    printStrInTex(tex_file_p, "Возьмем производную, это вам должны были объяснить в школе");
     printTreeInTexFormat(tex_file_p, root_diff_p);
 
-    fprintf(tex_file_p, "# Несколько простых преобразований, не буду утруждать себя объяснением");
+    printStrInTex(tex_file_p, "Несколько простых преобразований, не буду утруждать себя объяснением");
     printTreeInTexFormat(tex_file_p, root_diff_simpl_p);
 
-    fprintf(tex_file_p, "# Подставляем числа обязательно, иначе на егэ снимут баллы");
+    printStrInTex(tex_file_p, "Подставляем числа обязательно, иначе на егэ снимут баллы");
     printTreeInTexFormat(tex_file_p, tree_with_context);
 
-    fprintf(tex_file_p, "# Вычисления останутся вам в качестве дз, нужно же вам что-то сделать самостоятельно, вот такой ответ должен получиться");
+    printStrInTex(tex_file_p, "Вычисления останутся вам в качестве дз, нужно же вам что-то сделать самостоятельно, вот такой ответ должен получиться");
     printTreeInTexFormat(tex_file_p, answer);
+
+    printEndOfTexCloseAndCompile(tex_file_p);
+
+    fclose(printInLog("<h1>Correct end of work of program</h1>"));
 }
+
+
