@@ -49,26 +49,7 @@ bool simplifyConstSubtrees(node_t* orig_func_root_p){
 
     if(! isnan(value_of_tree = calculateConstSubtree(orig_func_root_p))){
 
-        if(orig_func_root_p->left_p != NULL || orig_func_root_p->right_p != NULL){
-
-            deleteSubTree(orig_func_root_p, BRANCH_LEFT );
-            deleteSubTree(orig_func_root_p, BRANCH_RIGHT);
-
-            orig_func_root_p->full_value.node_type         = CONST_NODE;
-            orig_func_root_p->full_value.value.const_value = value_of_tree;
-
-            ON_DEBUG_CONSOLE(
-            printf("End of simplifier by simplif ");
-            printValueOfNode(stdout, orig_func_root_p->full_value);
-            printf("\n");
-            )
-
-            return true;
-
-        }else{
-
-            return false;
-        }
+        return simplifyConstSubtree(orig_func_root_p, value_of_tree);
 
     }else{
 
@@ -83,6 +64,30 @@ bool simplifyConstSubtrees(node_t* orig_func_root_p){
 
         return is_left_simplified || is_right_simplified;
     }
+}
+
+bool simplifyConstSubtree(node_t* orig_func_root_p, const double value_of_tree){
+
+    assert(orig_func_root_p);
+
+    if(orig_func_root_p->left_p != NULL || orig_func_root_p->right_p != NULL){
+
+        deleteSubTree(orig_func_root_p, BRANCH_LEFT );
+        deleteSubTree(orig_func_root_p, BRANCH_RIGHT);
+
+        orig_func_root_p->full_value.node_type         = CONST_NODE;
+        orig_func_root_p->full_value.value.const_value = value_of_tree;
+
+        ON_DEBUG_CONSOLE(
+        printf("End of simplifier by simplification");
+        printValueOfNode(stdout, orig_func_root_p->full_value);
+        printf("\n");
+        )
+
+        return true;
+    }
+
+    return false;
 }
 
 double calculateConstSubtree(const node_t* const func_root_p){
@@ -123,7 +128,6 @@ double calculateConstSubtree(const node_t* const func_root_p){
 
     return value_of_tree;
 }
-
 
 bool deleteNeutralNodes(node_t* root_p){
 
@@ -187,7 +191,6 @@ bool optimizeAddSub(node_t* root_p){
     assert(root_p);
     assert(root_p->left_p);
     assert(root_p->right_p);
-
 
     if(IS_LEFT(0) && root_p->full_value.value.operation_code != SUB){
 

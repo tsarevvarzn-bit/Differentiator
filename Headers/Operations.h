@@ -47,8 +47,6 @@ double calcCtg(double left_arg, double right_arg);
 double calcPow(double left_arg, double right_arg);
 double calcLn (double left_arg, double right_arg);
 
-// TODO унарный минус,
-// TODO упрощение последовательности минусов через эту операцию
 
 const operation_t OPERATIONS[] = {
 

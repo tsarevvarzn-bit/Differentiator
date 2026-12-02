@@ -1,7 +1,6 @@
 #include "..\..\Headers\Tree\Tree.h"
 
 
-
 return_codes createNode(node_t** const    new_node_p_p,
                         node_full_value_t full_value,
                         node_t*           left_p,

@@ -19,13 +19,15 @@ enum branch_codes{
 enum var_codes{
 
     X_VAR,
-    Y_VAR
+    Y_VAR,
+    Z_VAR
 };
 
 struct calc_context_t{
 
     double x_value;
     double y_value;
+    double z_value;
 };
 
 union node_value_t{

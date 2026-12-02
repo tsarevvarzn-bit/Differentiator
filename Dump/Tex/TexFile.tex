@@ -2,21 +2,21 @@
 \usepackage[T2A]{fontenc}
 \usepackage[landscape, margin = 1cm]{geometry}\begin{document}
 \pagestyle{empty}
-\Large \textbf{Прочитаем красотульку из файла Tree3.txt}\
+\Large \textbf{Прочитаем красотульку из файла}\
 
 
 \small
 \[
-\ln{\left({\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } }+{ 0 } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}
+\ln{\left({ \sin{\left(x\right)} }+{ y }\right)}
 \]
 
 
-\Large \textbf{Упростим ее}\
+\Large \textbf{Упростим ее немножко, посчитав константные поддеревья и убрав бесполезные операции}\
 
 
 \small
 \[
-\ln{\left({\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}
+\ln{\left({ \sin{\left(x\right)} }+{ y }\right)}
 \]
 
 
@@ -25,7 +25,7 @@
 
 \small
 \[
-{ {\left({\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}^{\left(-1\right)} }\cdot{ { {\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)} }\cdot{\left({ {\left(\frac{ { \cos{\left(x\right)} }-{\left(9\right)} }{ \frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 } }\right)}\cdot{\left(\frac{ { {\left({ { { 0 }-{\left(0\right)} }+{ { { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ 0 } }+{ { { \cos{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{\left(\frac{ { {\left({ 0 }-{\left(1\right)}\right)}\cdot{ y } }-{\left({\left({ 10 }-{\left(x\right)}\right)}\cdot{ 0 }\right)} }{ { y }\cdot{ y } }\right)} }\cdot{ y } } } }+{ 0 }\right)}\cdot{ 10 } }-{\left({\left({ { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 }\right)}\cdot{ 0 }\right)} }{ { 10 }\cdot{ 10 } }\right)} }+{ { \ln{\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)} }\cdot{\left({ {\left({ 0 }-{\left(\sin{\left(x\right)}\right)}\right)}\cdot{ 1 } }-{\left(0\right)}\right)} }\right)} }
+{ {\left({ \sin{\left(x\right)} }+{ y }\right)}^{\left(-1\right)} }\cdot{\left({ { \cos{\left(x\right)} }\cdot{ 1 } }+{ 0 }\right)}
 \]
 
 
@@ -34,7 +34,7 @@
 
 \small
 \[
-{ {\left({\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}^{\left(-1\right)} }\cdot{ { {\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)} }\cdot{\left({ {\left(\frac{ { \cos{\left(x\right)} }-{\left(9\right)} }{ \frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 } }\right)}\cdot{\left(\frac{ { { { \cos{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{\left(\frac{ { -1 }\cdot{ y } }{ { y }\cdot{ y } }\right)} }\cdot{ y } }\cdot{ 10 } }{ 100 }\right)} }+{ { \ln{\left(\frac{ { { { 30 }-{\left(y\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ y }\right)} }\cdot{ y } } }+{ 1 } }{ 10 }\right)} }\cdot{\left({ 0 }-{\left(\sin{\left(x\right)}\right)}\right)} }\right)} }
+{ {\left({ \sin{\left(x\right)} }+{ y }\right)}^{\left(-1\right)} }\cdot{ \cos{\left(x\right)} }
 \]
 
 
@@ -43,7 +43,7 @@
 
 \small
 \[
-{ {\left({\left(\frac{ { { { 30 }-{\left(1\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ 1 }\right)} }\cdot{ 1 } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}^{\left(-1\right)} }\cdot{ { {\left(\frac{ { { { 30 }-{\left(1\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ 1 }\right)} }\cdot{ 1 } } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)} }\cdot{\left({ {\left(\frac{ { \cos{\left(x\right)} }-{\left(9\right)} }{ \frac{ { { { 30 }-{\left(1\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ 1 }\right)} }\cdot{ 1 } } }+{ 1 } }{ 10 } }\right)}\cdot{\left(\frac{ { { { \cos{\left(\frac{ { 10 }-{\left(x\right)} }{ 1 }\right)} }\cdot{\left(\frac{ { -1 }\cdot{ 1 } }{ { 1 }\cdot{ 1 } }\right)} }\cdot{ 1 } }\cdot{ 10 } }{ 100 }\right)} }+{ { \ln{\left(\frac{ { { { 30 }-{\left(1\right)} }+{ { \sin{\left(\frac{ { 10 }-{\left(x\right)} }{ 1 }\right)} }\cdot{ 1 } } }+{ 1 } }{ 10 }\right)} }\cdot{\left({ 0 }-{\left(\sin{\left(x\right)}\right)}\right)} }\right)} }
+{ {\left({ \sin{\left(x\right)} }+{ y }\right)}^{\left(-1\right)} }\cdot{ \cos{\left(x\right)} }
 \]
 
 
@@ -52,7 +52,7 @@
 
 \small
 \[
-{ {\left({\left(\frac{ { { 29 }+{ \sin{\left({ 10 }-{\left(x\right)}\right)} } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)}\right)}^{\left(-1\right)} }\cdot{ { {\left(\frac{ { { 29 }+{ \sin{\left({ 10 }-{\left(x\right)}\right)} } }+{ 1 } }{ 10 }\right)}^{\left({ \cos{\left(x\right)} }-{\left(9\right)}\right)} }\cdot{\left({ {\left(\frac{ { \cos{\left(x\right)} }-{\left(9\right)} }{ \frac{ { { 29 }+{ \sin{\left({ 10 }-{\left(x\right)}\right)} } }+{ 1 } }{ 10 } }\right)}\cdot{\left(\frac{ { { \cos{\left({ 10 }-{\left(x\right)}\right)} }\cdot{ -1 } }\cdot{ 10 } }{ 100 }\right)} }+{ { \ln{\left(\frac{ { { 29 }+{ \sin{\left({ 10 }-{\left(x\right)}\right)} } }+{ 1 } }{ 10 }\right)} }\cdot{\left({ 0 }-{\left(\sin{\left(x\right)}\right)}\right)} }\right)} }
+{ {\left({ \sin{\left(x\right)} }+{ y }\right)}^{\left(-1\right)} }\cdot{ \cos{\left(x\right)} }
 \]
 
 

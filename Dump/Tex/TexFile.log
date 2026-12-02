@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.30)  1 DEC 2026 18:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 12:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -331,21 +331,6 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 9.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 9.
-
-Overfull \hbox (543.91066pt too wide) detected at line 29
-[] \OMS/cmsy/m/n/9 ^^A []
- []
-
-
-Overfull \hbox (146.49657pt too wide) detected at line 38
-[] \OMS/cmsy/m/n/9 ^^A []
- []
-
-
-Overfull \hbox (143.68065pt too wide) detected at line 47
-[] \OMS/cmsy/m/n/9 ^^A []
- []
-
 [1
 
 {C:/Users/Vlad/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
@@ -359,27 +344,22 @@ L3 programming layer <2025-12-24>
 Here is how much of TeX's memory you used:
  1948 strings out of 467871
  31207 string characters out of 5418859
- 464733 words of memory out of 5000000
+ 438733 words of memory out of 5000000
  30867 multiletter control sequences out of 15000+600000
  632768 words of font info for 50 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,23n,65p,1544b,204s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,6n,65p,285b,204s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Vlad\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\labx144
 0.pk><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
-m/cmex10.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
-sfonts/cm/cmmi5.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/amsfonts/cm/cmmi6.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/public/amsfonts/cm/cmmi9.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/
-fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Vlad/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Vlad/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Vlad/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/Vlad/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Vla
-d/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
+m/cmmi9.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmr6.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/amsfonts/cm/cmr9.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fonts/type
+1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Vlad/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/amsfonts/cm/cmsy9.pfb>
 Output written on "D:\Data\VScode Projects\C_MIPT\DED's_course\Differentiator\D
-ump\TexFile.pdf" (1 page, 112591 bytes).
+ump\TexFile.pdf" (1 page, 60658 bytes).
 PDF statistics:
- 103 PDF objects out of 1000 (max. 8388607)
+ 72 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

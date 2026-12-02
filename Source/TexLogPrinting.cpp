@@ -37,7 +37,7 @@ void printEndOfTexCloseAndCompile(FILE* const out_file_p){
 
     fclose(out_file_p);
 
-    char str_for_system_call[MAX_LEN_OF_STR_FOR_SYSTEM_CALL] = "";
+    char str_for_system_call[LEN_OF_STR_BUFFER] = "";
 
     sprintf(str_for_system_call, "pdflatex .\\Dump\\Tex\\TexFile.tex --aux-directory=.\\Dump\\Tex --output-directory=.\\Dump");
 

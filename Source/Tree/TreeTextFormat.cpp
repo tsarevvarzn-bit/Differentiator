@@ -226,6 +226,10 @@ return_codes parseVarValue(const char* const        tree_text   ,
 
         full_value_p->value.var_code = Y_VAR;
 
+    }else if(tree_text[*symbol_idx_p] == 'z'){
+
+        full_value_p->value.var_code = Z_VAR;
+
     }else{
 
         printf(RED_COLOR "ERROR: incorrect data in file of tree, in %llu idx variable with name: <%c>\n" DEFAULT_COLOR,
@@ -342,6 +346,11 @@ void printVar(FILE* const out_file_p, const node_full_value_t node_full_value){
         case Y_VAR:
 
             fprintf(out_file_p, "y");
+            break;
+
+        case Z_VAR:
+
+            fprintf(out_file_p, "z");
             break;
 
         default:

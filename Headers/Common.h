@@ -8,8 +8,8 @@
 
 #include "Colors.h"
 
-const int MAX_LEN_OF_STR_FOR_SYSTEM_CALL = 250;
-const int SYSTEM_CORRECT_RETURN          =   0;
+const int LEN_OF_STR_BUFFER     = 500;
+const int SYSTEM_CORRECT_RETURN =   0;
 
 
 const char* const TEX_FILE_NAME    = ".\\Dump\\Tex\\TexFile.tex";

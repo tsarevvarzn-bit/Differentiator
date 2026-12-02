@@ -73,6 +73,10 @@ double getVarValue(calc_context_t calc_context, var_codes var_code){
 
             return calc_context.y_value;
 
+        case Z_VAR:
+
+            return calc_context.z_value;
+
         default:
 
             printf(RED_COLOR "ERROR: incorrect var code: %d to get var value from context", var_code);

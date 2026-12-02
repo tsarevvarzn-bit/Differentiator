@@ -9,7 +9,7 @@
 #include "Common.h"
 
 node_t* copyAndDifferentiateTree(const node_t* const func_root_p);
-node_t* differentiateSubtree(const node_t* const func_root_p);
-node_t* diffPow(const node_t* const func_root_p);
+node_t* differentiateSubtree    (const node_t* const func_root_p);
+node_t* diffPow                 (const node_t* const func_root_p);
 
 #endif
