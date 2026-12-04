@@ -66,7 +66,7 @@ void endAndCompileDotFile(FILE* out_dot_file_p, const char* const name_of_svg_fi
             "<img src=\".\\Log\\%d.svg\">\n"
         , num_of_vis, num_of_vis);
 
-        printInLog(buffer);
+        ON_LOG(printInLog(buffer);)
 
     }else{
 
@@ -77,7 +77,7 @@ void endAndCompileDotFile(FILE* out_dot_file_p, const char* const name_of_svg_fi
 
         printf(RED_COLOR "%s" DEFAULT_COLOR, buffer);
 
-        printInLog(buffer);
+        ON_LOG(printInLog(buffer);)
     }
 }
 

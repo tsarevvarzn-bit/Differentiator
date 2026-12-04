@@ -5,20 +5,20 @@
 
 enum types_of_node{
 
-    CONST_NODE    ,
-    OPERATION_NODE,
-    VARIABLE_NODE
+    CONST_NODE = 0,
+    OPERATION_NODE, = 1
+    VARIABLE_NODE = 5
 };
 
 enum branch_codes{
 
-    BRANCH_LEFT ,
+    BRANCH_LEFT = 0,
     BRANCH_RIGHT
 };
 
 enum var_codes{
 
-    X_VAR,
+    X_VAR = 0,
     Y_VAR,
     Z_VAR
 };

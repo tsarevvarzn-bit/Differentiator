@@ -9,6 +9,7 @@ void printPreambleOfTex(FILE* const out_file_p){
     "\\documentclass{article}\n"
     "\\usepackage[T2A]{fontenc}\n"
     "\\usepackage[landscape, margin = 1cm]{geometry}"
+    "\\usepackage{amsmath}"
     "\\begin{document}\n"
     "\\pagestyle{empty}\n"
     );

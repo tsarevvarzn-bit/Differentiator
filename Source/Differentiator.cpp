@@ -15,19 +15,24 @@
 
 #define _SIN(x) createOpNode(SIN, x, NULL)
 #define _COS(x) createOpNode(COS, x, NULL)
-#define _LN(x) createOpNode(LN, x, NULL)
+#define _LN(x)  createOpNode(LN , x, NULL)
+#define _EXP(x) createOpNode(EXP, x, NULL)
+
+#define _CH(x) createOpNode(COSH, x, NULL)
+#define _SH(x) createOpNode(SINH, x, NULL)
+
 
 node_t* copyAndDifferentiateTree(const node_t* const func_root_p){
 
     assert(func_root_p);
 
-    printInLog("<h1>Start differentiation of tree, tree in input:</h1>");
-    visualizeTree(func_root_p);
+    ON_LOG(printInLog("<h1>Start differentiation of tree, tree in input:</h1>");)
+    ON_LOG(visualizeTree(func_root_p);)
 
     node_t* diff_tree = differentiateSubtree(func_root_p);
 
-    printInLog("<h1>End differentiation of tree, tree in output:</h1>");
-    visualizeTree(diff_tree);
+    ON_LOG(printInLog("<h1>End differentiation of tree, tree in output:</h1>");)
+    ON_LOG(visualizeTree(diff_tree);)
 
     return diff_tree;
 }
@@ -62,12 +67,24 @@ node_t* differentiateSubtree(const node_t* const func_root_p){
             case TG :   return _MUL(_DIV(_NUM(1),  _POW(_COS(_CL), _NUM(2))), _DL);
             case CTG:   return _MUL(_DIV(_NUM(-1), _POW(_SIN(_CL), _NUM(2))), _DL);
 
-            case POW:   return diffPow(func_root_p);
-            case LN:    return _MUL(_POW(_CL, _NUM(-1)), _DL);
+            case ARC_SIN:   return _MUL(_DIV(_NUM(1), _POW(_SUB(_NUM(1), _POW(_CL, _NUM(2))),_NUM(0.5))), _DL);
+            case ARC_COS:   return _MUL(_DIV(_NUM(-1), _POW(_SUB(_NUM(1), _POW(_CL, _NUM(2))),_NUM(0.5))), _DL);
+            case ARC_TG :   return _MUL(_DIV(_NUM(1), _ADD(_NUM(1), _POW(_CL, _NUM(2)))), _DL);
+            case ARC_CTG:   return _MUL(_DIV(_NUM(-1), _ADD(_NUM(1), _POW(_CL, _NUM(2)))), _DL);
+
+            case SINH:  return _MUL(_CH(_CL), _DL);
+            case COSH:  return _MUL(_SH(_CL), _DL);
+            case TANH:  return _MUL(_DIV(_NUM(1), _POW(_CH(_CL), _NUM(2))), _DL);
+            case CTANH: return _MUL(_DIV(_NUM(-1), _POW(_SH(_CL), _NUM(2))), _DL);
+
+            case POW   :    return diffPow(func_root_p);
+            case LN    :    return _MUL(_POW(_CL, _NUM(-1)), _DL);
+            case LOGTHM:    return _MUL(_DIV(_NUM(1), _MUL(_CL, _LN(_CL))), _DL);
+            case EXP   :    return _MUL(_EXP(_CL), _DL);
 
             default:
 
-                printf(RED_COLOR "ERROR: incorrect operation code for differentiation\n" DEFAULT_COLOR);
+                printf(RED_COLOR "ERROR: incorrect operation code for differentiation: %d\n" DEFAULT_COLOR, func_root_p->full_value.value.operation_code);
                 return NULL;
         }
     }
@@ -95,3 +112,7 @@ node_t* diffPow(const node_t* const func_root_p){
 #undef _SIN
 #undef _COS
 #undef _LN
+#undef _EXP
+
+#undef _CH
+#undef _SH

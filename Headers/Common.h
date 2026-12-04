@@ -45,4 +45,16 @@ enum return_codes{
 
 #endif
 
+#ifdef LOG
+
+    #define ON_LOG(...) __VA_ARGS__
+    #define OFF_LOG(...)
+
+#else
+
+    #define ON_LOG(...)
+    #define OFF_LOG(...) __VA_ARGS__
+
+#endif
+
 #endif

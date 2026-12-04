@@ -40,7 +40,7 @@ return_codes processCMDArgs(const int argc, char* const * argv, node_t* * const 
                 if(sscanf(optarg, "%lg", &(calc_context->x_value)) != 1){
 
                     printf(RED_COLOR "ERROR: can't parse x vale form str: <%s>\n" DEFAULT_COLOR, optarg);
-                    printInLog("ERROR: can't parse x value form CMD args\n");
+                    ON_LOG(printInLog("ERROR: can't parse x value form CMD args\n");)
                 }
                 break;
 
@@ -49,14 +49,14 @@ return_codes processCMDArgs(const int argc, char* const * argv, node_t* * const 
                 if(sscanf(optarg, "%lg", &(calc_context->y_value)) != 1){
 
                     printf(RED_COLOR "ERROR: can't parse y vale form str: <%s>\n" DEFAULT_COLOR, optarg);
-                    printInLog("ERROR: can't parse y value form CMD args\n");
+                    ON_LOG(printInLog("ERROR: can't parse y value form CMD args\n");)
                 }
                 break;
 
             default:
 
                 printf(RED_COLOR "ERROR: incorrect getopt_out: %d\n" DEFAULT_COLOR, getopt_out);
-                printInLog("ERROR: incorrect getopt_out:\n");
+                ON_LOG(printInLog("ERROR: incorrect getopt_out:\n");)
 
                 return RET_ERROR;
         }
@@ -65,7 +65,7 @@ return_codes processCMDArgs(const int argc, char* const * argv, node_t* * const 
     if(createTreeFromFile(root_p_p, name_of_file) == RET_ERROR){
 
         printf(RED_COLOR "ERROR: can't read tree from file\n" DEFAULT_COLOR);
-        printInLog("ERROR: can't read tree from file\n");
+        ON_LOG(printInLog("ERROR: can't read tree from file\n");)
         return RET_ERROR;
     }
 
@@ -77,7 +77,7 @@ return_codes processCMDArgs(const int argc, char* const * argv, node_t* * const 
 if(pointer == NULL){                                                            \
                                                                                 \
     printf(RED_COLOR "ERROR: NULL output while " comment "\n" DEFAULT_COLOR);   \
-    printInLog("ERROR: NULL output while " comment "\n");                       \
+    ON_LOG(printInLog("ERROR: NULL output while " comment "\n");)               \
     return RET_ERROR;                                                           \
 }
 
@@ -121,7 +121,7 @@ return_codes getDerAndMakeReport(const node_t* const root_p, const calc_context_
 
     printEndOfTexCloseAndCompile(tex_file_p);
 
-    fclose(printInLog("<h1>Correct end of work of program</h1>"));
+    ON_LOG(fclose(printInLog("<h1>Correct end of work of program</h1>"));)
 
     return RET_CORRECT;
 }

@@ -274,7 +274,7 @@ return_codes parseOperationValue(const char* const        tree_text   ,
 
     full_value_p->node_type = OPERATION_NODE;
 
-    for(size_t i = 0; i < sizeof(OPERATIONS); i++){
+    for(size_t i = 0; i < (sizeof(OPERATIONS)/sizeof(operation_t)); i++){
 
         if(strncmp(tree_text + *symbol_idx_p, OPERATIONS[i].txt_form, strlen(OPERATIONS[i].txt_form)) == 0){
 

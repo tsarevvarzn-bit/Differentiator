@@ -13,12 +13,12 @@ node_t* copyAndSimplifyTree(const node_t* const root_p){
     if(tree_copy_p == NULL){
 
         printf(RED_COLOR "ERROR: can't copy tree to make simple copy of this tree\n" DEFAULT_COLOR);
-        printInLog("<h1>ERROR: can't copy tree to make simple copy of this tree</h1>");
+        ON_LOG(printInLog("<h1>ERROR: can't copy tree to make simple copy of this tree</h1>");)
         return NULL;
     }
 
-    printInLog("<h1>Start simplify tree, tree in input:</h1>");
-    visualizeTree(tree_copy_p);
+    ON_LOG(printInLog("<h1>Start simplify tree, tree in input:</h1>");)
+    ON_LOG(visualizeTree(tree_copy_p);)
 
     do{
 
@@ -26,8 +26,8 @@ node_t* copyAndSimplifyTree(const node_t* const root_p){
 
     }while(deleteNeutralNodes(tree_copy_p));
 
-    printInLog("<h1>End simplify of tree, tree on output:</h1>");
-    visualizeTree(tree_copy_p);
+    ON_LOG(printInLog("<h1>End simplify of tree, tree on output:</h1>");)
+    ON_LOG(visualizeTree(tree_copy_p);)
 
     return tree_copy_p;
 }
@@ -163,18 +163,30 @@ bool tryDeleteNeutralNode(node_t* root_p){
 
         switch(root_p->full_value.value.operation_code){
 
-            case ADD:   return optimizeAddSub(root_p);
-            case SUB:   return optimizeAddSub(root_p);
-            case MUL:   return optimizeMul(root_p);
-            case DIV:   return optimizeDiv(root_p);
+            case ADD:       return optimizeAddSub(root_p);
+            case SUB:       return optimizeAddSub(root_p);
+            case MUL:       return optimizeMul(root_p);
+            case DIV:       return optimizeDiv(root_p);
 
-            case SIN:   return false;
-            case COS:   return false;
-            case TG :   return false;
-            case CTG:   return false;
+            case SIN:       return false;
+            case COS:       return false;
+            case TG :       return false;
+            case CTG:       return false;
 
-            case POW:   return optimizePow(root_p);
-            case LN:    return false;
+            case ARC_SIN:   return false;
+            case ARC_COS:   return false;
+            case ARC_TG :   return false;
+            case ARC_CTG:   return false;
+
+            case SINH :        return false;
+            case COSH :        return false;
+            case TANH :        return false;
+            case CTANH:        return false;
+
+            case POW   :       return optimizePow(root_p);
+            case LN    :       return false;
+            case LOGTHM:       return false;
+            case EXP   :       return false;
 
             default:
 
